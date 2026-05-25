@@ -1,0 +1,9 @@
+{
+  "name": "url-summary-memory",
+  "version": "1.0.0",
+  "description": "Save concise summaries for submitted URLs and recall them from memory later.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: summary-memory
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: summary-memory-data
+      mountPath: /data
+      sizeGB: 1

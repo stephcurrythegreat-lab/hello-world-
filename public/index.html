@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Summary Memory</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section id="authPanel" class="auth-panel">
+        <div class="auth-copy">
+          <p class="eyebrow">Private Memory Accounts</p>
+          <h1>Sign in to your own saved internet brain.</h1>
+          <p>Each friend gets a separate account, private memories, their own graph, and their own recall history.</p>
+        </div>
+        <div class="auth-forms">
+          <form id="loginForm" class="panel stack">
+            <div class="panel-head">
+              <h2>Sign In</h2>
+              <span id="loginStatus" class="status">Welcome back</span>
+            </div>
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit">Sign In</button>
+          </form>
+
+          <form id="signupForm" class="panel stack">
+            <div class="panel-head">
+              <h2>Create Account</h2>
+              <span id="signupStatus" class="status">First user claims local memories</span>
+            </div>
+            <label for="signupName">Name</label>
+            <input id="signupName" name="name" type="text" autocomplete="name" required>
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" name="email" type="email" autocomplete="email" required>
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <button type="submit">Create Account</button>
+          </form>
+        </div>
+      </section>
+
+      <div id="appContent" class="app-content hidden">
+      <section class="masthead" aria-label="Summary memory header">
+        <div>
+          <p class="eyebrow">AI Memory Workspace</p>
+          <h1>Save links. Build a searchable brain.</h1>
+        </div>
+        <div class="top-actions">
+          <div class="user-chip">
+            <strong id="currentUserName"></strong>
+            <span id="currentUserEmail"></span>
+          </div>
+          <button id="logoutButton" class="ghost" type="button">Log Out</button>
+          <div class="metric-card">
+            <strong id="memoryCount">0</strong>
+            <span>memories</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="command-grid" aria-label="Save and search">
+        <form id="urlForm" class="panel stack">
+          <div class="panel-head">
+            <h2>Save URL</h2>
+            <span id="saveStatus" class="status">Ready</span>
+          </div>
+          <label for="urlInput">Article, video, PDF, or page URL</label>
+          <div class="input-row">
+            <input id="urlInput" name="url" type="url" placeholder="https://example.com/article" required>
+            <button type="submit">Summarize</button>
+          </div>
+          <div id="latestSummary" class="result empty">No new summary yet.</div>
+        </form>
+
+        <form id="searchForm" class="panel stack">
+          <div class="panel-head">
+            <h2>Ask Your Memory</h2>
+            <span id="recallStatus" class="status">Semantic search</span>
+          </div>
+          <label for="queryInput">Ask naturally</label>
+          <div class="input-row">
+            <input id="queryInput" name="query" type="search" placeholder="Find the thing about rug cleaning">
+            <button type="submit">Ask</button>
+          </div>
+          <div id="recallResults" class="result empty">Ask about saved videos, articles, topics, creators, or dates.</div>
+        </form>
+      </section>
+
+      <section class="dashboard" aria-label="Memory dashboard">
+        <article class="panel">
+          <h2>Topic Clusters</h2>
+          <div id="topicCloud" class="topic-cloud"></div>
+        </article>
+        <article class="panel">
+          <h2>Interest Heatmap</h2>
+          <div id="heatmap" class="heatmap"></div>
+        </article>
+        <article class="panel">
+          <h2>Revisit Queue</h2>
+          <div id="revisitList" class="mini-list"></div>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel memory-column" aria-labelledby="memoryTitle">
+          <div class="section-head">
+            <h2 id="memoryTitle">Interactive Memory Cards</h2>
+            <button class="ghost" id="refreshButton" type="button">Refresh</button>
+          </div>
+          <div id="memoryItems" class="items"></div>
+        </section>
+
+        <aside class="panel side-panel" aria-labelledby="previewTitle">
+          <h2 id="previewTitle">Side Preview</h2>
+          <div id="previewPanel" class="preview empty">Select a memory card to see summary layers, highlights, metadata, and related notes.</div>
+        </aside>
+      </section>
+
+      <section class="visual-grid">
+        <article class="panel">
+          <h2>AI Memory Timeline</h2>
+          <div id="timeline" class="timeline"></div>
+        </article>
+        <article class="panel">
+          <h2>Memory Graph View</h2>
+          <div id="graphView" class="graph-view"></div>
+        </article>
+      </section>
+      </div>
+    </main>
+
+    <template id="memoryTemplate">
+      <article class="memory-card">
+        <button class="card-button" type="button">
+          <div class="thumb"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill category"></span>
+              <span class="source"></span>
+            </div>
+            <h3></h3>
+            <p class="summary"></p>
+            <div class="tags"></div>
+            <div class="card-stats">
+              <span class="importance"></span>
+              <span class="sentiment"></span>
+              <span class="reading"></span>
+            </div>
+          </div>
+        </button>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
