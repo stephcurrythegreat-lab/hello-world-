@@ -152,21 +152,59 @@ async function saveSummary(rawUrl, userId) {
 }
 
 async function fetchUrlContent(url) {
-  const response = await fetch(url, {
-    redirect: "follow",
-    headers: {
-      "user-agent": "SummaryMemory/1.0 (+local app)",
-      "accept": "text/html,text/plain,application/json;q=0.8,*/*;q=0.5"
-    }
-  });
+  const response = await fetchWithBrowserHeaders(url);
 
   if (!response.ok) {
-    throw new Error(`Could not fetch URL: ${response.status} ${response.statusText}`);
+    if (response.status === 429) {
+      const fallback = await fetchRateLimitedFallback(url);
+      if (fallback) return fallback;
+      throw httpError(429, "That website is rate-limiting this hosted app. Wait a few minutes, then try again, or try a different URL.");
+    }
+    throw httpError(response.status, `Could not fetch URL: ${response.status} ${response.statusText}`);
   }
 
   const contentType = response.headers.get("content-type") || "";
   const body = await response.text();
   return { body, contentType, finalUrl: response.url || url };
+}
+
+async function fetchWithBrowserHeaders(url) {
+  return fetch(url, {
+    redirect: "follow",
+    headers: {
+      "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125 Safari/537.36",
+      "accept": "text/html,text/plain,application/json;q=0.8,*/*;q=0.5",
+      "accept-language": "en-US,en;q=0.9"
+    }
+  });
+}
+
+async function fetchRateLimitedFallback(url) {
+  if (!isYouTubeUrl(url)) return null;
+
+  try {
+    const oembedUrl = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`;
+    const response = await fetch(oembedUrl, {
+      headers: {
+        "user-agent": "SummaryMemory/1.0 (+hosted app)",
+        "accept": "application/json"
+      }
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return {
+      body: JSON.stringify({
+        title: data.title,
+        author: data.author_name,
+        thumbnail: data.thumbnail_url,
+        note: "YouTube rate-limited full page access, so only public embed metadata was available."
+      }),
+      contentType: "application/json",
+      finalUrl: url
+    };
+  } catch {
+    return null;
+  }
 }
 
 async function extractContent({ body, contentType }, url) {
