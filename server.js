@@ -158,7 +158,15 @@ async function fetchUrlContent(url) {
     if (response.status === 429) {
       const fallback = await fetchRateLimitedFallback(url);
       if (fallback) return fallback;
-      throw httpError(429, "That website is rate-limiting this hosted app. Wait a few minutes, then try again, or try a different URL.");
+      return {
+        body: JSON.stringify({
+          title: safeHostname(url),
+          url,
+          note: "This website rate-limited the hosted app, so the page content could not be fetched. Try again later, or paste a different source URL."
+        }),
+        contentType: "application/json",
+        finalUrl: url
+      };
     }
     throw httpError(response.status, `Could not fetch URL: ${response.status} ${response.statusText}`);
   }
